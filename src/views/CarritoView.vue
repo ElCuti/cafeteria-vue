@@ -14,11 +14,6 @@ onBeforeMount(async () => {
   carta.value = await coffeGet();
 });
 
-const cartaLimpia = computed(() => {
-  const testCafe = [55, 56, 57];
-  return carta.value.filter((cafe) => !testCafe.includes(cafe.id));
-});
-
 const carrito = ref([]);
 onMounted(() => {
   initCarrito();
@@ -34,23 +29,25 @@ function eliminarCarrito() {
   refrescarCarrito();
 }
 
-const itemsCarrito = computed(() =>
-  carrito.value.map((item) => {
-    const pos = cartaLimpia.value.findIndex((producto) => producto.id === item.id);
+const itemsCarrito = computed(() => {
+  if (carta.value?.length == 0) return [];
+
+  return carrito.value.map((item) => {
+    const pos = carta.value.findIndex((producto) => producto.id === item.id);
     if (pos === -1) {
       console.warn("No encuentro el producto en la carta");
       return;
     }
     let productoCarrito = {
       id: item.id,
-      image: cartaLimpia.value[pos].image,
-      title: cartaLimpia.value[pos].title,
+      image: carta.value[pos].imageUrl,
+      title: carta.value[pos].title,
       price: item.price,
       amount: item.amount,
     };
     return productoCarrito;
-  })
-);
+  });
+});
 const totalPrice = computed(() => {
   let precioTotal = 0;
   for (const producto of carrito.value) {
@@ -73,6 +70,7 @@ const totalPrice = computed(() => {
           <p v-if="itemsCarrito.length === 0">Todavía no has añadido nada al carrito!</p>
           <cardCart
             v-for="cafe in itemsCarrito"
+            v-else
             :id="cafe.id"
             :key="cafe.id"
             :title="cafe.title"

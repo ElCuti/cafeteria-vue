@@ -34,7 +34,81 @@ function onAdd() {
     <header class="Encabezado sticky-top">
       <nav class="d-flex justify-content-between align-items-center px-4 py-2">
         <div class="p-3">
-          <h3 class="fuenteEncabezado">Slow Roast</h3>
+          <RouterLink to="/" class="brandLink d-inline-flex align-items-center gap-2">
+            <svg
+              class="brandLogo"
+              width="42"
+              height="42"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <circle cx="32" cy="32" r="29" fill="#F1E9D7" stroke="#3E2723" stroke-width="2.5" />
+              <circle
+                cx="32"
+                cy="32"
+                r="25"
+                stroke="#C98A58"
+                stroke-width="1.3"
+                stroke-dasharray="3 2"
+              />
+              <line
+                x1="32"
+                y1="10"
+                x2="32"
+                y2="13"
+                stroke="#C98A58"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="21"
+                y1="13"
+                x2="23"
+                y2="15.5"
+                stroke="#C98A58"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="43"
+                y1="13"
+                x2="41"
+                y2="15.5"
+                stroke="#C98A58"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M20 28C20 21.3726 25.3726 16 32 16C38.6274 16 44 21.3726 44 28H20Z"
+                fill="#C98A58"
+              />
+              <path
+                d="M15 28H47V33C47 41.8366 39.8366 49 31 49C22.1634 49 15 41.8366 15 33V28Z"
+                fill="#3E2723"
+              />
+              <path
+                d="M46 31H49.5C52 31 54 33 54 35.5C54 38 52 40 49.5 40H45.5"
+                stroke="#3E2723"
+                stroke-width="2.8"
+                stroke-linecap="round"
+              />
+              <text
+                x="31"
+                y="43"
+                text-anchor="middle"
+                fill="#F5F2ED"
+                font-family="'Libre Caslon Text', Georgia, serif"
+                font-weight="700"
+                font-size="15.5"
+                letter-spacing="1"
+              >
+                SR
+              </text>
+            </svg>
+            <h3 class="fuenteEncabezado mb-0">Slow Roast</h3>
+          </RouterLink>
         </div>
         <div class="p-2 flex-center fuenteEncabezado">
           <RouterLink to="/" class="p-2 navText"> Inicio </RouterLink>
@@ -65,7 +139,87 @@ function onAdd() {
       <div class="container">
         <div class="row text-start">
           <div class="col-md-4 mb-4 mb-md-0">
-            <h4 class="fuenteEncabezado fw-bold mb-3">Slow Roast</h4>
+            <div class="d-inline-flex align-items-center gap-2 mb-3">
+              <svg
+                width="36"
+                height="36"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="29"
+                  fill="#2C1E16"
+                  stroke="#C98A58"
+                  stroke-width="2.2"
+                />
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="25"
+                  stroke="#C98A58"
+                  stroke-width="1.2"
+                  stroke-dasharray="3 2"
+                />
+                <line
+                  x1="32"
+                  y1="10"
+                  x2="32"
+                  y2="13"
+                  stroke="#C98A58"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="21"
+                  y1="13"
+                  x2="23"
+                  y2="15.5"
+                  stroke="#C98A58"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="43"
+                  y1="13"
+                  x2="41"
+                  y2="15.5"
+                  stroke="#C98A58"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M20 28C20 21.3726 25.3726 16 32 16C38.6274 16 44 21.3726 44 28H20Z"
+                  fill="#C98A58"
+                />
+                <path
+                  d="M15 28H47V33C47 41.8366 39.8366 49 31 49C22.1634 49 15 41.8366 15 33V28Z"
+                  fill="#F5F2ED"
+                />
+                <path
+                  d="M46 31H49.5C52 31 54 33 54 35.5C54 38 52 40 49.5 40H45.5"
+                  stroke="#F5F2ED"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                />
+                <text
+                  x="31"
+                  y="43"
+                  text-anchor="middle"
+                  fill="#3E2723"
+                  font-family="'Libre Caslon Text', Georgia, serif"
+                  font-weight="700"
+                  font-size="15.5"
+                  letter-spacing="1"
+                >
+                  SR
+                </text>
+              </svg>
+              <h4 class="fuenteEncabezado fw-bold mb-0">Slow Roast</h4>
+            </div>
             <p>
               Artesanía en cada taza. Un espacio para detener el tiempo y disfrutar del buen café.
             </p>
@@ -109,6 +263,19 @@ footer {
 
 .Encabezado {
   background-color: #f5f2ed;
+}
+
+.brandLink {
+  color: #2c1e16;
+  text-decoration: none;
+}
+
+.brandLogo {
+  transition: transform 0.25s ease;
+}
+
+.brandLink:hover .brandLogo {
+  transform: scale(1.06);
 }
 
 .fuenteEncabezado {

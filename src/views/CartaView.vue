@@ -1,12 +1,20 @@
 <script setup>
-import { coffeGet } from "@/api/coffee";
+import { coffeGet, ingredientsGet } from "@/api/coffee";
 import { onBeforeMount, ref } from "vue";
 import cardcoffee from "@/components/cardcoffee.vue";
 const emit = defineEmits(["add"]);
 const carta = ref([]);
-
+const ingredients = ref({});
 onBeforeMount(async () => {
   carta.value = await coffeGet();
+  ingredients.value = await ingredientsGet();
+  console.info("🚀 ~ :17 ~ ingredients.value:", ingredients.value);
+  carta.value = carta.value.map((coffee) => {
+    return {
+      ...coffee,
+      ingredients: coffee.ingredients.map((ingredient) => ingredients.value[ingredient]),
+    };
+  });
 });
 </script>
 
@@ -17,7 +25,7 @@ onBeforeMount(async () => {
       <div v-for="cafe in carta" :key="cafe.id" class="col-md-4 d-flex">
         <cardcoffee
           :id="cafe.id"
-          :image="cafe.image"
+          :image="cafe.imageUrl"
           :title="cafe.title"
           :description="cafe.description"
           :ingredients="cafe.ingredients"
