@@ -1,59 +1,23 @@
 <script setup>
-import { ref, onMounted, onBeforeMount, computed } from "vue";
-import { getCart, deleteCart } from "@/api/cart.js";
+import { onMounted, onBeforeMount } from "vue";
 import cardCart from "@/components/cardCart.vue";
-import { coffeGet } from "@/api/coffee";
-import { inject } from "vue";
 import totalCart from "@/components/totalCart.vue";
-import { getCoffeePrice } from "@/constants/coffeePrices";
+import { useCartaStore } from "@/store/carta";
+import { useCartStore } from "@/store/cart";
+import { storeToRefs } from "pinia";
 
-const refrescarCarrito = inject("refrescarCarrito");
-const carta = ref([]);
+const cartaStore = useCartaStore();
 
+const { inicializarCarta } = cartaStore;
+const cartStore = useCartStore();
+const { totalPrice, itemsCarrito } = storeToRefs(cartStore);
+const { initCarrito, eliminarCarrito } = cartStore;
 onBeforeMount(async () => {
-  carta.value = await coffeGet();
+  await inicializarCarta();
 });
 
-const carrito = ref([]);
 onMounted(() => {
   initCarrito();
-});
-
-function initCarrito() {
-  carrito.value = getCart();
-}
-
-function eliminarCarrito() {
-  deleteCart();
-  initCarrito();
-  refrescarCarrito();
-}
-
-const itemsCarrito = computed(() => {
-  if (carta.value?.length == 0) return [];
-
-  return carrito.value.map((item) => {
-    const pos = carta.value.findIndex((producto) => producto.id === item.id);
-    if (pos === -1) {
-      console.warn("No encuentro el producto en la carta");
-      return;
-    }
-    let productoCarrito = {
-      id: item.id,
-      image: carta.value[pos].imageUrl,
-      title: carta.value[pos].title,
-      price: item.price,
-      amount: item.amount,
-    };
-    return productoCarrito;
-  });
-});
-const totalPrice = computed(() => {
-  let precioTotal = 0;
-  for (const producto of carrito.value) {
-    precioTotal += getCoffeePrice(producto.id) * producto.amount;
-  }
-  return precioTotal;
 });
 </script>
 <template>
@@ -77,7 +41,6 @@ const totalPrice = computed(() => {
             :image="cafe.image"
             :price="cafe.price"
             :amount="cafe.amount"
-            @change="initCarrito"
           />
         </div>
         <div class="col-lg-4">

@@ -1,14 +1,19 @@
 <script setup>
-import { coffeGet, ingredientsGet } from "@/api/coffee";
+import { ingredientsGet } from "@/api/coffee";
 import { onBeforeMount, ref } from "vue";
 import cardcoffee from "@/components/cardcoffee.vue";
+import { useCartaStore } from "@/store/carta";
+import { storeToRefs } from "pinia";
 const emit = defineEmits(["add"]);
-const carta = ref([]);
+const cartaStore = useCartaStore();
+
+const { carta } = storeToRefs(cartaStore);
+const { inicializarCarta } = cartaStore;
+
 const ingredients = ref({});
 onBeforeMount(async () => {
-  carta.value = await coffeGet();
+  await inicializarCarta();
   ingredients.value = await ingredientsGet();
-  console.info("🚀 ~ :17 ~ ingredients.value:", ingredients.value);
   carta.value = carta.value.map((coffee) => {
     return {
       ...coffee,

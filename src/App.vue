@@ -1,23 +1,15 @@
 <script setup>
-import { ref, onMounted, computed } from "vue";
+import { ref, onMounted } from "vue";
 import { RouterLink, RouterView } from "vue-router";
 import btncoffee from "./components/btncoffee.vue";
-import { getCart } from "@/api/cart.js";
-import { provide } from "vue";
+import { useCartStore } from "@/store/cart";
+import { storeToRefs } from "pinia";
 
-provide("refrescarCarrito", initCarrito);
-
-const carrito = ref([]);
+const cartStore = useCartStore();
+const { cantidad } = storeToRefs(cartStore);
+const { initCarrito } = cartStore;
 onMounted(() => {
   initCarrito();
-});
-
-function initCarrito() {
-  carrito.value = getCart();
-}
-
-const cantidad = computed(() => {
-  return carrito.value.reduce((accumulator, currentValue) => accumulator + currentValue.amount, 0);
 });
 
 const animando = ref(false);
@@ -148,14 +140,7 @@ function onAdd() {
                 xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true"
               >
-                <circle
-                  cx="32"
-                  cy="32"
-                  r="29"
-                  fill="#2C1E16"
-                  stroke="#C98A58"
-                  stroke-width="2.2"
-                />
+                <circle cx="32" cy="32" r="29" fill="#2C1E16" stroke="#C98A58" stroke-width="2.2" />
                 <circle
                   cx="32"
                   cy="32"

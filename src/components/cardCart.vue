@@ -1,11 +1,10 @@
 <script setup>
-import { removeCart, addProduct, removeProduct } from "@/api/cart";
 import { getCoffeePrice } from "@/constants/coffeePrices.js";
-import { inject } from "vue";
 
-const refrescarCarrito = inject("refrescarCarrito");
+import { useCartStore } from "@/store/cart";
 
-const emit = defineEmits(["change"]);
+const cartStore = useCartStore();
+const { agregarProducto, eliminarProducto, eliminar } = cartStore;
 
 const props = defineProps({
   id: Number,
@@ -14,25 +13,6 @@ const props = defineProps({
   price: Number,
   amount: Number,
 });
-
-function eliminar() {
-  removeCart(props.id);
-  actualizar();
-}
-
-function actualizar() {
-  emit("change");
-  refrescarCarrito();
-}
-
-function agregarProducto() {
-  addProduct(props.id);
-  actualizar();
-}
-function eliminarProducto() {
-  removeProduct(props.id);
-  actualizar();
-}
 </script>
 <template>
   <div class="card mb-4">
@@ -55,7 +35,7 @@ function eliminarProducto() {
             <button
               class="btn btn-outline-secondary btn-sm"
               type="button"
-              @click="eliminarProducto()"
+              @click="eliminarProducto(props.id)"
             >
               -
             </button>
@@ -68,7 +48,7 @@ function eliminarProducto() {
             <button
               class="btn btn-outline-secondary btn-sm"
               type="button"
-              @click="agregarProducto()"
+              @click="agregarProducto(props.id)"
             >
               +
             </button>
@@ -76,7 +56,7 @@ function eliminarProducto() {
         </div>
         <div class="col-md-2 text-end">
           <p class="fw-bold">{{ getCoffeePrice(id) * amount }}€</p>
-          <button class="btn btn-sm btn-outline-danger" @click="eliminar()">
+          <button class="btn btn-sm btn-outline-danger" @click="eliminar(props.id)">
             <i class="bi bi-trash"></i>
           </button>
         </div>
